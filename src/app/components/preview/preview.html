@@ -1,0 +1,13 @@
+<section class="tool-section fade-in">
+  <h3>Perspective</h3>
+  <div class="view-toggle">
+    <button 
+      [class.active]="designState.currentView() === 'front'" 
+      (click)="designState.switchView('front')"
+    >Front</button>
+    <button 
+      [class.active]="designState.currentView() === 'back'" 
+      (click)="designState.switchView('back')"
+    >Back</button>
+  </div>
+</section>

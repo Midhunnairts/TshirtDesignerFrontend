@@ -1,0 +1,25 @@
+<section class="tool-section fade-in">
+  <h3>Actions</h3>
+  <div class="action-buttons">
+    <button class="btn btn-secondary" (click)="designState.removeSelected()" [disabled]="!designState.activeObject()">
+      <span class="icon">🗑️</span> Delete Item
+    </button>
+  </div>
+  
+  @if (designState.activeObject()) {
+    <div class="alignment-controls mt-3">
+      <h3 style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">Align</h3>
+      <div class="action-buttons-row" style="display: flex; gap: 0.5rem;">
+        <button class="btn btn-secondary" style="flex: 1;" (click)="designState.alignSelected('left')">
+          <span class="icon">⇤</span>
+        </button>
+        <button class="btn btn-secondary" style="flex: 1;" (click)="designState.alignSelected('center')">
+          <span class="icon">↔</span>
+        </button>
+        <button class="btn btn-secondary" style="flex: 1;" (click)="designState.alignSelected('right')">
+          <span class="icon">⇥</span>
+        </button>
+      </div>
+    </div>
+  }
+</section>

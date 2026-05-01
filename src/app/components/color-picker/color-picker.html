@@ -1,0 +1,14 @@
+<section class="tool-section fade-in">
+  <h3>Color Selection</h3>
+  <div class="color-grid">
+    @for (color of tshirtColors; track color.value) {
+      <button 
+        class="color-swatch" 
+        [style.background-color]="color.value"
+        [class.active]="designState.selectedColor() === color.value"
+        (click)="designState.updateColor(color.value)"
+        [title]="color.name"
+      ></button>
+    }
+  </div>
+</section>

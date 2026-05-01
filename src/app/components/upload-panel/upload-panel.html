@@ -1,0 +1,37 @@
+<section class="tool-section fade-in">
+  <h3>Upload Image</h3>
+  <div class="upload-container">
+    <input type="file" id="imageUpload" accept="image/*" (change)="onFileSelected($event)" class="hidden-input">
+    <label for="imageUpload" class="btn btn-secondary full-width" style="margin-bottom: 10px;">
+      <span class="icon">📁</span> Choose Image
+    </label>
+  </div>
+  
+  @if (designState.activeObject()) {
+    <div class="layer-controls properties-panel glass-light mt-3">
+      <label>Layering</label>
+      <div class="action-buttons-row" style="display: flex; gap: 0.5rem;">
+        <button class="btn btn-secondary" style="flex: 1; padding: 0.5rem;" (click)="bringForward()" title="Bring Forward">
+          <span class="icon">⬆️</span>
+        </button>
+        <button class="btn btn-secondary" style="flex: 1; padding: 0.5rem;" (click)="sendBackward()" title="Send Backward">
+          <span class="icon">⬇️</span>
+        </button>
+      </div>
+    </div>
+  }
+</section>
+
+<style>
+.hidden-input {
+  display: none;
+}
+.properties-panel {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+.mt-3 {
+  margin-top: 1rem;
+}
+</style>

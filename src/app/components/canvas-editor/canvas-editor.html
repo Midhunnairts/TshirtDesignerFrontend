@@ -1,0 +1,27 @@
+<div class="canvas-container-wrapper" style="position: relative;">
+  <!-- FRONT VIEW -->
+  <div id="front-tshirt-stage" class="tshirt-stage fade-in" [style.opacity]="designState.currentView() === 'front' ? '1' : '0'"
+    [style.visibility]="designState.currentView() === 'front' ? 'visible' : 'hidden'"
+    [style.z-index]="designState.currentView() === 'front' ? '100' : '1'"
+    style="position: absolute;  transform: translate(-50%, -50%); transition: opacity 0.3s ease;">
+    <div class="tshirt-background" [style.background-color]="designState.selectedColor()">
+      <img src="assets/tshirt-front.png" alt="T-shirt Front" class="tshirt-base">
+    </div>
+    <div class="canvas-overlay">
+      <canvas #frontCanvas></canvas>
+    </div>
+  </div>
+
+  <!-- BACK VIEW -->
+  <div id="back-tshirt-stage" class="tshirt-stage fade-in" [style.opacity]="designState.currentView() === 'back' ? '1' : '0'"
+    [style.visibility]="designState.currentView() === 'back' ? 'visible' : 'hidden'"
+    [style.z-index]="designState.currentView() === 'back' ? '100' : '1'"
+    style="position: absolute; transform: translate(-50%, -50%); transition: opacity 0.3s ease;">
+    <div class="tshirt-background" [style.background-color]="designState.selectedColor()">
+      <img src="assets/tshirt-back.png" alt="T-shirt Back" class="tshirt-base">
+    </div>
+    <div class="canvas-overlay">
+      <canvas #backCanvas></canvas>
+    </div>
+  </div>
+</div>

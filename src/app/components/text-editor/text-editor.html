@@ -1,0 +1,31 @@
+<section class="tool-section fade-in">
+  <h3>Text</h3>
+  
+  <button class="btn btn-primary full-width mb-3" (click)="designState.addText()">
+    <span class="icon">T</span> Add Text
+  </button>
+
+  @if (isTextSelected) {
+    <div class="properties-panel glass-light">
+      <div class="property-group">
+        <label>Font Family</label>
+        <select class="form-control" [value]="fontFamily" (change)="updateTextProperty('fontFamily', $event)">
+          <option value="Outfit">Outfit</option>
+          <option value="Arial">Arial</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Courier New">Courier New</option>
+        </select>
+      </div>
+
+      <div class="property-group">
+        <label>Font Size</label>
+        <input type="range" min="10" max="120" [value]="fontSize" (input)="updateTextProperty('fontSize', $event)">
+      </div>
+
+      <div class="property-group">
+        <label>Text Color</label>
+        <input type="color" class="color-input" [value]="textFill" (input)="updateTextProperty('fill', $event)">
+      </div>
+    </div>
+  }
+</section>
