@@ -32,7 +32,7 @@ export class DesignStateService {
     this.backCanvas?.discardActiveObject();
     this.frontCanvas?.renderAll();
     this.backCanvas?.renderAll();
-    
+
     // Update active object signal
     this.activeObject.set(null);
   }
@@ -49,7 +49,7 @@ export class DesignStateService {
       fill: '#000000',
       fontWeight: 'bold'
     });
-    
+
     canvas.add(textObj);
     canvas.setActiveObject(textObj);
     canvas.renderAll();
@@ -82,7 +82,7 @@ export class DesignStateService {
     } else if (alignment === 'right') {
       obj.set({ left: canvas.width! - obj.getScaledWidth() - 50 });
     }
-    
+
     obj.setCoords();
     canvas.renderAll();
   }
@@ -145,7 +145,7 @@ export class DesignStateService {
       // Get accurate dimensions from the DOM
       const stageEl = document.getElementById(`${view}-tshirt-stage`);
       const overlayEl = stageEl?.querySelector('.canvas-overlay');
-      
+
       let stageWidth = 600;
       let stageHeight = 700;
       let offsetX = 176;
@@ -186,7 +186,7 @@ export class DesignStateService {
         const x = (stageWidth / 2) - (img.width / 2) * scale;
         const y = (stageHeight / 2) - (img.height / 2) * scale;
         ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
-        
+
         ctx.globalCompositeOperation = 'source-over'; // Reset
 
         // 3. Draw the Fabric Canvas on top
